@@ -43,7 +43,8 @@
           "width": "tasks.slot0.width",
           "height": "tasks.slot0.height",
           "mouse_events": {
-            "double_click": "open_task(0)"
+            "double_click": "open_task(0)",
+            "click": "next_view()"
           }
         },
         {
@@ -392,7 +393,8 @@
           "width": "tasks.slot1.width",
           "height": "tasks.slot1.height",
           "mouse_events": {
-            "double_click": "open_task(1)"
+            "double_click": "open_task(1)",
+            "click": "next_view()"
           }
         },
         {
@@ -741,7 +743,8 @@
           "width": "tasks.slot2.width",
           "height": "tasks.slot2.height",
           "mouse_events": {
-            "double_click": "open_task(2)"
+            "double_click": "open_task(2)",
+            "click": "next_view()"
           }
         },
         {
@@ -1090,7 +1093,8 @@
           "width": "tasks.slot3.width",
           "height": "tasks.slot3.height",
           "mouse_events": {
-            "double_click": "open_task(3)"
+            "double_click": "open_task(3)",
+            "click": "next_view()"
           }
         },
         {
@@ -1439,7 +1443,8 @@
           "width": "tasks.slot4.width",
           "height": "tasks.slot4.height",
           "mouse_events": {
-            "double_click": "open_task(4)"
+            "double_click": "open_task(4)",
+            "click": "next_view()"
           }
         },
         {
@@ -1788,7 +1793,8 @@
           "width": "tasks.slot5.width",
           "height": "tasks.slot5.height",
           "mouse_events": {
-            "double_click": "open_task(5)"
+            "double_click": "open_task(5)",
+            "click": "next_view()"
           }
         },
         {
@@ -2137,7 +2143,8 @@
           "width": "tasks.slot6.width",
           "height": "tasks.slot6.height",
           "mouse_events": {
-            "double_click": "open_task(6)"
+            "double_click": "open_task(6)",
+            "click": "next_view()"
           }
         },
         {
@@ -2486,7 +2493,8 @@
           "width": "tasks.slot7.width",
           "height": "tasks.slot7.height",
           "mouse_events": {
-            "double_click": "open_task(7)"
+            "double_click": "open_task(7)",
+            "click": "next_view()"
           }
         },
         {
@@ -2835,7 +2843,8 @@
           "width": "tasks.slot8.width",
           "height": "tasks.slot8.height",
           "mouse_events": {
-            "double_click": "open_task(8)"
+            "double_click": "open_task(8)",
+            "click": "next_view()"
           }
         },
         {
@@ -3184,7 +3193,8 @@
           "width": "tasks.slot9.width",
           "height": "tasks.slot9.height",
           "mouse_events": {
-            "double_click": "open_task(9)"
+            "double_click": "open_task(9)",
+            "click": "next_view()"
           }
         },
         {
@@ -3533,7 +3543,8 @@
           "width": "tasks.slot10.width",
           "height": "tasks.slot10.height",
           "mouse_events": {
-            "double_click": "open_task(10)"
+            "double_click": "open_task(10)",
+            "click": "next_view()"
           }
         },
         {
@@ -3882,7 +3893,8 @@
           "width": "tasks.slot11.width",
           "height": "tasks.slot11.height",
           "mouse_events": {
-            "double_click": "open_task(11)"
+            "double_click": "open_task(11)",
+            "click": "next_view()"
           }
         },
         {
@@ -4231,7 +4243,8 @@
           "width": "tasks.slot12.width",
           "height": "tasks.slot12.height",
           "mouse_events": {
-            "double_click": "open_task(12)"
+            "double_click": "open_task(12)",
+            "click": "next_view()"
           }
         },
         {
@@ -4580,7 +4593,8 @@
           "width": "tasks.slot13.width",
           "height": "tasks.slot13.height",
           "mouse_events": {
-            "double_click": "open_task(13)"
+            "double_click": "open_task(13)",
+            "click": "next_view()"
           }
         },
         {
@@ -4929,7 +4943,8 @@
           "width": "tasks.slot14.width",
           "height": "tasks.slot14.height",
           "mouse_events": {
-            "double_click": "open_task(14)"
+            "double_click": "open_task(14)",
+            "click": "next_view()"
           }
         },
         {
@@ -5278,7 +5293,8 @@
           "width": "tasks.slot15.width",
           "height": "tasks.slot15.height",
           "mouse_events": {
-            "double_click": "open_task(15)"
+            "double_click": "open_task(15)",
+            "click": "next_view()"
           }
         },
         {
@@ -5627,7 +5643,8 @@
           "width": "tasks.slot16.width",
           "height": "tasks.slot16.height",
           "mouse_events": {
-            "double_click": "open_task(16)"
+            "double_click": "open_task(16)",
+            "click": "next_view()"
           }
         },
         {
@@ -5976,7 +5993,8 @@
           "width": "tasks.slot17.width",
           "height": "tasks.slot17.height",
           "mouse_events": {
-            "double_click": "open_task(17)"
+            "double_click": "open_task(17)",
+            "click": "next_view()"
           }
         },
         {
@@ -6325,7 +6343,8 @@
           "width": "tasks.more.width",
           "height": "18",
           "mouse_events": {
-            "double_click": "open_more_tasks()"
+            "double_click": "open_more_tasks()",
+            "click": "next_view()"
           }
         },
         {
@@ -6414,7 +6433,8 @@
           "width": "tasks.working.width",
           "height": "tasks.working.height",
           "mouse_events": {
-            "double_click": "open_working_tasks()"
+            "double_click": "open_working_tasks()",
+            "click": "next_view()"
           }
         },
         {
@@ -6549,7 +6569,8 @@
           "width": "tasks.done.width",
           "height": "tasks.done.height",
           "mouse_events": {
-            "double_click": "open_done_tasks()"
+            "double_click": "open_done_tasks()",
+            "click": "next_view()"
           }
         },
         {

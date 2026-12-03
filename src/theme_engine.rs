@@ -483,6 +483,8 @@ pub enum MouseAction {
     OpenTask {
         target: crate::tasks::ChipTarget,
     },
+    /// Cycle the task chips through Sessions, Step, Agents and Tokens.
+    NextView,
     Set {
         target: MouseActionTarget,
         property: MouseActionProperty,
@@ -522,6 +524,7 @@ pub enum MouseActionEffect {
     OpenUrl(String),
     ShowContextMenu(Option<String>),
     OpenTask(crate::tasks::ChipTarget),
+    NextView,
 }
 
 /// Parse the deliberately small, line-or-semicolon separated action language.
@@ -579,6 +582,8 @@ pub fn parse_mouse_actions(source: &str) -> Result<Vec<MouseAction>, String> {
                 }),
                 _ => return Err("open_task expects one chip slot number".into()),
             },
+            "next_view" if args.is_empty() => actions.push(MouseAction::NextView),
+            "next_view" => return Err("next_view() does not take arguments".into()),
             "open_more_tasks" | "open_working_tasks" | "open_done_tasks" if args.is_empty() => {
                 actions.push(MouseAction::OpenTask {
                     target: match name.as_str() {
@@ -2104,6 +2109,7 @@ pub fn validate_mouse_action_script(
             | MouseAction::ToggleDashboard
             | MouseAction::OpenUrl { .. }
             | MouseAction::OpenTask { .. }
+            | MouseAction::NextView
             | MouseAction::ShowContextMenu { .. } => continue,
             MouseAction::Set {
                 target,
@@ -2311,6 +2317,7 @@ pub fn execute_mouse_actions(
             MouseAction::ToggleDashboard => effects.push(MouseActionEffect::ToggleDashboard),
             MouseAction::OpenUrl { url } => effects.push(MouseActionEffect::OpenUrl(url)),
             MouseAction::OpenTask { target } => effects.push(MouseActionEffect::OpenTask(target)),
+            MouseAction::NextView => effects.push(MouseActionEffect::NextView),
             MouseAction::ShowContextMenu { menu } => {
                 effects.push(MouseActionEffect::ShowContextMenu(menu))
             }

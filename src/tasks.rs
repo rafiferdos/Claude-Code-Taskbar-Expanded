@@ -37,6 +37,9 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 use crate::theme_engine::DataContext;
 
+mod views;
+pub use views::next_view;
+
 /// Project chip slots defined by the theme. `attention_chips`,
 /// `working_chips` and `done_chips` in settings.json cap each group (default
 /// [`DEFAULT_LIMITS`]); extra projects collapse into a `+N` chip per group.
@@ -122,6 +125,9 @@ pub struct TaskRecord {
     pub model: String,
     #[serde(default)]
     pub subagents: u32,
+    /// Running subagents from SubagentStart/SubagentStop, for the Agents view.
+    #[serde(default)]
+    pub agents: Vec<AgentRecord>,
     #[serde(default)]
     pub pid: u32,
     #[serde(default)]
@@ -129,6 +135,15 @@ pub struct TaskRecord {
     /// Hook start time; out-of-order async hooks never roll the status back.
     #[serde(default)]
     pub updated_ms: u64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AgentRecord {
+    pub id: String,
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub started_ms: u64,
 }
 
 fn tasks_directory() -> PathBuf {
@@ -286,9 +301,26 @@ fn record_hook_event(
         }
     }
     match name {
-        "SubagentStart" => record.subagents = record.subagents.saturating_add(1),
-        "SubagentStop" => record.subagents = record.subagents.saturating_sub(1),
-        "SessionStart" if text(event, "source") != "compact" => record.subagents = 0,
+        "SubagentStart" => {
+            record.subagents = record.subagents.saturating_add(1);
+            let id = text(event, "agent_id");
+            if !id.is_empty() && !record.agents.iter().any(|agent| agent.id == id) {
+                record.agents.push(AgentRecord {
+                    id: id.to_string(),
+                    kind: text(event, "agent_type").to_string(),
+                    started_ms,
+                });
+            }
+        }
+        "SubagentStop" => {
+            record.subagents = record.subagents.saturating_sub(1);
+            let id = text(event, "agent_id");
+            record.agents.retain(|agent| agent.id != id);
+        }
+        "SessionStart" if text(event, "source") != "compact" => {
+            record.subagents = 0;
+            record.agents.clear();
+        }
         _ => {}
     }
     if started_ms >= record.updated_ms {
@@ -660,6 +692,8 @@ struct Cache {
     bindings: Option<DataContext>,
     /// settings.json modification time behind `limits`.
     settings_modified: Option<SystemTime>,
+    /// Chips of the Step, Agents or Tokens view; empty in the Sessions view.
+    items: Vec<views::ViewItem>,
 }
 
 static CACHE: Mutex<Cache> = Mutex::new(Cache {
@@ -669,6 +703,7 @@ static CACHE: Mutex<Cache> = Mutex::new(Cache {
     limits: DEFAULT_LIMITS,
     bindings: None,
     settings_modified: None,
+    items: Vec::new(),
 });
 
 fn settings_modified() -> Option<SystemTime> {
@@ -825,8 +860,15 @@ pub fn refresh() -> bool {
     } else {
         limits()
     };
-    let bindings = bindings(&snapshot, limits);
+    let items = views::items(&snapshot);
+    let bindings = match &items {
+        Some(items) => views::bindings(items),
+        None => bindings(&snapshot, limits),
+    };
+    let items = items.unwrap_or_default();
     let mut cache = CACHE.lock().unwrap_or_else(|poison| poison.into_inner());
+    let items_changed = cache.items != items;
+    cache.items = items;
     cache.settings_modified = modified;
     cache.bindings = Some(bindings);
     let signature = signature(&snapshot);
@@ -834,6 +876,7 @@ pub fn refresh() -> bool {
     let limit_changed = cache.limits != limits;
     cache.limits = limits;
     let drawn_changed = limit_changed
+        || items_changed
         || changed
             && (cache.signature.len() != signature.len()
                 || cache
@@ -1238,6 +1281,9 @@ fn task_lines(task: &TaskRecord, now: u64, lines: &mut Vec<String>) {
 
 /// Hover text listing the projects behind a chip.
 pub fn tooltip_text(target: ChipTarget) -> Option<String> {
+    if let Some(text) = views::tooltip(target) {
+        return Some(text);
+    }
     let snapshot = snapshot();
     let parts = partition(&snapshot, limits());
     let groups = parts.groups(target);
@@ -1256,13 +1302,17 @@ pub fn tooltip_text(target: ChipTarget) -> Option<String> {
         }
     }
     lines.push(String::new());
-    lines.push("Double-click to open".into());
+    lines.push("Double-click to open · click to switch view".into());
     Some(lines.join("\n"))
 }
 
 /// Double-click on a chip: focus the most urgent (then most recent) session
 /// behind it.
 pub fn open(target: ChipTarget) {
+    if let Some(session) = views::session(target) {
+        focus_session(&session);
+        return;
+    }
     let snapshot = snapshot();
     let parts = partition(&snapshot, limits());
     let mut groups = parts.groups(target);
@@ -1291,6 +1341,36 @@ mod tests {
     fn read(directory: &Path, id: &str) -> TaskRecord {
         serde_json::from_slice(&std::fs::read(directory.join(format!("{id}.json"))).unwrap())
             .unwrap()
+    }
+
+    #[test]
+    fn subagent_hooks_track_running_agents() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path();
+        for (id, kind) in [("a1", "Explore"), ("a2", "Plan"), ("a1", "Explore")] {
+            hook(
+                path,
+                json!({"session_id":"s1","hook_event_name":"SubagentStart","agent_id":id,"agent_type":kind}),
+                10,
+            );
+        }
+        let agents = read(path, "s1").agents;
+        assert_eq!(
+            agents.iter().map(|a| (a.id.as_str(), a.kind.as_str())).collect::<Vec<_>>(),
+            [("a1", "Explore"), ("a2", "Plan")]
+        );
+        hook(
+            path,
+            json!({"session_id":"s1","hook_event_name":"SubagentStop","agent_id":"a1"}),
+            20,
+        );
+        assert_eq!(read(path, "s1").agents[0].id, "a2");
+        hook(
+            path,
+            json!({"session_id":"s1","hook_event_name":"SessionStart","source":"clear"}),
+            30,
+        );
+        assert!(read(path, "s1").agents.is_empty());
     }
 
     #[test]

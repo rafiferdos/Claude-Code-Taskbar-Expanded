@@ -126,6 +126,10 @@ pub(super) fn execute_mouse_action_source(
                         open_web_url(owner, &url, "mouse action URL could not be opened")
                     }
                     MouseActionEffect::OpenTask(target) => crate::tasks::open(target),
+                    MouseActionEffect::NextView => {
+                        crate::tasks::next_view();
+                        render_layered();
+                    }
                     MouseActionEffect::ShowContextMenu(menu) => show_context_menu_document(
                         owner,
                         menu.as_deref(),
