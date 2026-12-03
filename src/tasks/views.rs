@@ -213,6 +213,89 @@ pub(super) fn bindings(items: &[ViewItem]) -> DataContext {
     context
 }
 
+/// Theme bindings for compact themes, present in every view:
+/// `cc.active`, `cc.sessions`, `cc.working`, `cc.waiting`, `cc.agents`,
+/// `cc.summary`, and `cc.focus.{project,step,status,icon,model,ctx,ctx_tokens,
+/// out,agents,agent}` for the most urgent, then most recent, session.
+pub(super) fn summary(snapshot: &Snapshot) -> DataContext {
+    let mut context = DataContext::default();
+    let tasks = snapshot
+        .groups
+        .iter()
+        .flat_map(|group| group.tasks.iter().map(move |task| (group.name.as_str(), task)))
+        .collect::<Vec<_>>();
+    let count = |level: u8| tasks.iter().filter(|(_, t)| t.status.level() == level).count();
+    let (working, waiting) = (count(2), count(3) + count(4));
+    let agents = tasks.iter().map(|(_, t)| t.agents.len()).sum::<usize>();
+    context.insert("cc.active", f64::from(u8::from(!tasks.is_empty())));
+    context.insert("cc.sessions", tasks.len() as f64);
+    context.insert("cc.working", working as f64);
+    context.insert("cc.waiting", waiting as f64);
+    context.insert("cc.agents", agents as f64);
+    let mut parts = Vec::new();
+    if waiting > 0 {
+        parts.push(format!("{waiting} need you"));
+    }
+    if working > 0 {
+        parts.push(format!("{working} working"));
+    }
+    if agents > 0 {
+        parts.push(format!("{agents} agent{}", if agents == 1 { "" } else { "s" }));
+    }
+    if parts.is_empty() {
+        parts.push(if tasks.is_empty() {
+            "No sessions".to_string()
+        } else {
+            format!("{} idle", tasks.len())
+        });
+    }
+    context.insert_string("cc.summary", parts.join(" · "));
+
+    let focus = tasks.first();
+    let stats = focus
+        .map(|(_, task)| transcript_stats(Path::new(&task.transcript_path)))
+        .unwrap_or_default();
+    let (project, task) = match focus {
+        Some((project, task)) => (project.to_string(), Some(*task)),
+        None => ("Claude Code".to_string(), None),
+    };
+    let step = task.map_or_else(
+        || "No active session".to_string(),
+        |task| {
+            if task.detail.is_empty() {
+                task.status.label().to_string()
+            } else {
+                task.detail.clone()
+            }
+        },
+    );
+    let status = task.map_or(TaskStatus::Idle, |task| task.status);
+    let agent = task
+        .and_then(|task| task.agents.last().map(|agent| (task, agent)))
+        .map(|(task, agent)| {
+            let doing = transcript_stats(&agent_transcript(task, &agent.id))
+                .last_tool
+                .unwrap_or_else(|| "starting".into());
+            format!("{}: {doing}", if agent.kind.is_empty() { "agent" } else { &agent.kind })
+        })
+        .unwrap_or_default();
+    context.insert_string("cc.focus.project", project);
+    context.insert_string("cc.focus.step", step);
+    context.insert("cc.focus.status", f64::from(status.level()));
+    context.insert_string("cc.focus.icon", status.icon().to_string());
+    context.insert_string(
+        "cc.focus.model",
+        task.map(|task| super::model_display_name(&task.model))
+            .unwrap_or_default(),
+    );
+    context.insert("cc.focus.ctx_tokens", stats.context as f64);
+    context.insert_string("cc.focus.ctx", tokens(stats.context));
+    context.insert_string("cc.focus.out", tokens(stats.output));
+    context.insert("cc.focus.agents", task.map_or(0, |task| task.agents.len()) as f64);
+    context.insert_string("cc.focus.agent", agent);
+    context
+}
+
 fn with_item<T>(target: ChipTarget, read: impl FnOnce(&ViewItem) -> T) -> Option<T> {
     let ChipTarget::Slot(slot) = target else {
         return None;

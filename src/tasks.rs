@@ -865,6 +865,8 @@ pub fn refresh() -> bool {
         Some(items) => views::bindings(items),
         None => bindings(&snapshot, limits),
     };
+    let mut bindings = bindings;
+    bindings.extend(&views::summary(&snapshot));
     let items = items.unwrap_or_default();
     let mut cache = CACHE.lock().unwrap_or_else(|poison| poison.into_inner());
     let items_changed = cache.items != items;

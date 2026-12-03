@@ -45,6 +45,11 @@ fn build_themes() {
         "compact-fluent-quad.json",
         "classic-vertical.json",
         "minecraft-codex.json",
+        "claude-pulse.json",
+        "claude-mini-bars.json",
+        "claude-ticker.json",
+        "claude-agent-deck.json",
+        "claude-focus-card.json",
     ] {
         let path = Path::new("src/themes").join(name);
         println!("cargo:rerun-if-changed={}", path.display());

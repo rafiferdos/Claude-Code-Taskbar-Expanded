@@ -36,6 +36,25 @@ const BUILTIN_THEME_SOURCES: &[(&str, &str)] = &[
     (
         CLASSIC_VERTICAL_THEME_ID,
         include_str!(concat!(env!("OUT_DIR"), "/classic-vertical.json")),
+    ),    (
+        "claude-pulse",
+        include_str!(concat!(env!("OUT_DIR"), "/claude-pulse.json")),
+    ),
+    (
+        "claude-mini-bars",
+        include_str!(concat!(env!("OUT_DIR"), "/claude-mini-bars.json")),
+    ),
+    (
+        "claude-ticker",
+        include_str!(concat!(env!("OUT_DIR"), "/claude-ticker.json")),
+    ),
+    (
+        "claude-agent-deck",
+        include_str!(concat!(env!("OUT_DIR"), "/claude-agent-deck.json")),
+    ),
+    (
+        "claude-focus-card",
+        include_str!(concat!(env!("OUT_DIR"), "/claude-focus-card.json")),
     ),
 ];
 

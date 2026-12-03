@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "id": "claude-ticker",
+  "name": "Claude Ticker",
+  "surfaces": [
+    {
+      "id": "main",
+      "name": "Claude Ticker",
+      "tooltip": "usage_summary",
+      "render": "1",
+      "visibility": "100",
+      "placement": {
+        "reference": {
+          "region": "system_tray",
+          "display": 0
+        },
+        "nest": "taskbar",
+        "horizontal": "left",
+        "vertical": "bottom",
+        "surface_horizontal": "right",
+        "surface_vertical": "bottom",
+        "offset_x": -6,
+        "offset_y": 0
+      },
+      "width": "520",
+      "height": "46",
+      "background": {
+        "type": "none"
+      },
+      "border": null,
+      "mouse_events": {
+        "double_click": "open_task(0)",
+        "right_click": "show_context_menu(\"classic-v1\")"
+      },
+      "corner_radius": "0",
+      "layout": "freeform",
+      "align": "start",
+      "gap": "0",
+      "content": {
+        "type": "none"
+      },
+      "children": [
+        {
+          "id": "icon-1-dark",
+          "name": "icon-1 dark",
+          "render": "(system.dark) && (cc.focus.status == 1)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#8B949EFF"
+            }
+          }
+        },
+        {
+          "id": "icon-1-light",
+          "name": "icon-1 light",
+          "render": "(!system.dark) && (cc.focus.status == 1)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#6E7781FF"
+            }
+          }
+        },
+        {
+          "id": "icon-2-dark",
+          "name": "icon-2 dark",
+          "render": "(system.dark) && (cc.focus.status == 2)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#7EE787FF"
+            }
+          }
+        },
+        {
+          "id": "icon-2-light",
+          "name": "icon-2 light",
+          "render": "(!system.dark) && (cc.focus.status == 2)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#1A7F37FF"
+            }
+          }
+        },
+        {
+          "id": "icon-3-dark",
+          "name": "icon-3 dark",
+          "render": "(system.dark) && (cc.focus.status == 3)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#E3B341FF"
+            }
+          }
+        },
+        {
+          "id": "icon-3-light",
+          "name": "icon-3 light",
+          "render": "(!system.dark) && (cc.focus.status == 3)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#9A6700FF"
+            }
+          }
+        },
+        {
+          "id": "icon-4-dark",
+          "name": "icon-4 dark",
+          "render": "(system.dark) && (cc.focus.status == 4)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#FF7B72FF"
+            }
+          }
+        },
+        {
+          "id": "icon-4-light",
+          "name": "icon-4 light",
+          "render": "(!system.dark) && (cc.focus.status == 4)",
+          "x": "0",
+          "y": "15",
+          "width": "14",
+          "height": "16",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.icon}",
+            "font_family": "Segoe Fluent Icons",
+            "font_size": "11",
+            "weight": "regular",
+            "rendering": "antialiased",
+            "contrast": "1",
+            "align": "center",
+            "color": {
+              "color": "#CF222EFF"
+            }
+          }
+        },
+        {
+          "id": "step-dark",
+          "name": "step dark",
+          "render": "(system.dark) && (1)",
+          "x": "17",
+          "y": "14",
+          "width": "222",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.project}: {cc.focus.step}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#F0F0F0FF"
+            }
+          }
+        },
+        {
+          "id": "step-light",
+          "name": "step light",
+          "render": "(!system.dark) && (1)",
+          "x": "17",
+          "y": "14",
+          "width": "222",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.project}: {cc.focus.step}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#1A1A1AFF"
+            }
+          }
+        },
+        {
+          "id": "d1-dark",
+          "name": "d1 dark",
+          "render": "(system.dark) && (1)",
+          "x": "244",
+          "y": "11",
+          "width": "1",
+          "height": "24",
+          "corner_radius": "0",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#505050FF"
+            }
+          }
+        },
+        {
+          "id": "d1-light",
+          "name": "d1 light",
+          "render": "(!system.dark) && (1)",
+          "x": "244",
+          "y": "11",
+          "width": "1",
+          "height": "24",
+          "corner_radius": "0",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#C8C8C8FF"
+            }
+          }
+        },
+        {
+          "id": "l5-dark",
+          "name": "l5 dark",
+          "render": "(system.dark) && (1)",
+          "x": "252",
+          "y": "14",
+          "width": "16",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "5h",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#A0A0A0FF"
+            }
+          }
+        },
+        {
+          "id": "l5-light",
+          "name": "l5 light",
+          "render": "(!system.dark) && (1)",
+          "x": "252",
+          "y": "14",
+          "width": "16",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "5h",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#5A5A5AFF"
+            }
+          }
+        },
+        {
+          "id": "v5-low-dark",
+          "name": "v5-low dark",
+          "render": "(system.dark) && (claude.session.percentage < 50)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#79C0FFFF"
+            }
+          }
+        },
+        {
+          "id": "v5-low-light",
+          "name": "v5-low light",
+          "render": "(!system.dark) && (claude.session.percentage < 50)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#0969DAFF"
+            }
+          }
+        },
+        {
+          "id": "v5-mid-dark",
+          "name": "v5-mid dark",
+          "render": "(system.dark) && (claude.session.percentage >= 50 && claude.session.percentage < 80)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#E3B341FF"
+            }
+          }
+        },
+        {
+          "id": "v5-mid-light",
+          "name": "v5-mid light",
+          "render": "(!system.dark) && (claude.session.percentage >= 50 && claude.session.percentage < 80)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#9A6700FF"
+            }
+          }
+        },
+        {
+          "id": "v5-high-dark",
+          "name": "v5-high dark",
+          "render": "(system.dark) && (claude.session.percentage >= 80)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#FF7B72FF"
+            }
+          }
+        },
+        {
+          "id": "v5-high-light",
+          "name": "v5-high light",
+          "render": "(!system.dark) && (claude.session.percentage >= 80)",
+          "x": "270",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#CF222EFF"
+            }
+          }
+        },
+        {
+          "id": "l7-dark",
+          "name": "l7 dark",
+          "render": "(system.dark) && (1)",
+          "x": "344",
+          "y": "14",
+          "width": "16",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "7d",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#A0A0A0FF"
+            }
+          }
+        },
+        {
+          "id": "l7-light",
+          "name": "l7 light",
+          "render": "(!system.dark) && (1)",
+          "x": "344",
+          "y": "14",
+          "width": "16",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "7d",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#5A5A5AFF"
+            }
+          }
+        },
+        {
+          "id": "v7-low-dark",
+          "name": "v7-low dark",
+          "render": "(system.dark) && (claude.weekly.percentage < 50)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#79C0FFFF"
+            }
+          }
+        },
+        {
+          "id": "v7-low-light",
+          "name": "v7-low light",
+          "render": "(!system.dark) && (claude.weekly.percentage < 50)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#0969DAFF"
+            }
+          }
+        },
+        {
+          "id": "v7-mid-dark",
+          "name": "v7-mid dark",
+          "render": "(system.dark) && (claude.weekly.percentage >= 50 && claude.weekly.percentage < 80)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#E3B341FF"
+            }
+          }
+        },
+        {
+          "id": "v7-mid-light",
+          "name": "v7-mid light",
+          "render": "(!system.dark) && (claude.weekly.percentage >= 50 && claude.weekly.percentage < 80)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#9A6700FF"
+            }
+          }
+        },
+        {
+          "id": "v7-high-dark",
+          "name": "v7-high dark",
+          "render": "(system.dark) && (claude.weekly.percentage >= 80)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#FF7B72FF"
+            }
+          }
+        },
+        {
+          "id": "v7-high-light",
+          "name": "v7-high light",
+          "render": "(!system.dark) && (claude.weekly.percentage >= 80)",
+          "x": "362",
+          "y": "14",
+          "width": "72",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{claude.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#CF222EFF"
+            }
+          }
+        },
+        {
+          "id": "d2-dark",
+          "name": "d2 dark",
+          "render": "(system.dark) && (1)",
+          "x": "436",
+          "y": "11",
+          "width": "1",
+          "height": "24",
+          "corner_radius": "0",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#505050FF"
+            }
+          }
+        },
+        {
+          "id": "d2-light",
+          "name": "d2 light",
+          "render": "(!system.dark) && (1)",
+          "x": "436",
+          "y": "11",
+          "width": "1",
+          "height": "24",
+          "corner_radius": "0",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#C8C8C8FF"
+            }
+          }
+        },
+        {
+          "id": "tok-dark",
+          "name": "tok dark",
+          "render": "(system.dark) && (1)",
+          "x": "444",
+          "y": "14",
+          "width": "76",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.ctx} ctx",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "regular",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#A0A0A0FF"
+            }
+          }
+        },
+        {
+          "id": "tok-light",
+          "name": "tok light",
+          "render": "(!system.dark) && (1)",
+          "x": "444",
+          "y": "14",
+          "width": "76",
+          "height": "18",
+          "corner_radius": "0",
+          "content": {
+            "type": "text",
+            "template": "{cc.focus.ctx} ctx",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "regular",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#5A5A5AFF"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
