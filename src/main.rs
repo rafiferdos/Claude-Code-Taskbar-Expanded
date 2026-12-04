@@ -12,6 +12,7 @@ mod https_test;
 mod known_folders;
 mod localization;
 mod models;
+mod pip;
 mod native_interop;
 mod poller;
 mod providers;
@@ -50,6 +51,10 @@ fn main() {
                 let _ = error;
             }
         }
+    }
+
+    if pip::handle_cli_mode(&args) {
+        return;
     }
 
     if studio_app::handle_cli_mode(&args) {

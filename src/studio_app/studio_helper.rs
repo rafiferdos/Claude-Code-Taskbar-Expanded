@@ -1366,6 +1366,7 @@ fn menu_action_details(
 ) -> Result<HelperInsertion, String> {
     let action = match entry.id.as_str() {
         "open_dashboard" => ContextMenuAction::OpenDashboard,
+        "show_progress_card" => ContextMenuAction::ShowProgressCard,
         "refresh" => ContextMenuAction::Refresh,
         "toggle_widget" => ContextMenuAction::ToggleWidget,
         "toggle_startup" => ContextMenuAction::ToggleStartup,

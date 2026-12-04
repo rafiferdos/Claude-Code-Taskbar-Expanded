@@ -314,6 +314,7 @@ pub(super) fn context_menu_action_script(action: &ContextMenuAction) -> String {
     let string_arg = |value: &str| serde_json::to_string(value).unwrap_or_else(|_| "\"\"".into());
     match action {
         ContextMenuAction::OpenDashboard => "open_dashboard()".into(),
+        ContextMenuAction::ShowProgressCard => "show_progress_card()".into(),
         ContextMenuAction::Refresh => "refresh()".into(),
         ContextMenuAction::SetUpdateFrequency { seconds } => {
             format!("set_update_frequency({seconds})")
@@ -349,6 +350,7 @@ pub(super) fn parse_context_menu_action_script(script: &str) -> Result<ContextMe
     }
     for (name, action) in [
         ("open_dashboard", ContextMenuAction::OpenDashboard),
+        ("show_progress_card", ContextMenuAction::ShowProgressCard),
         ("refresh", ContextMenuAction::Refresh),
         ("toggle_startup", ContextMenuAction::ToggleStartup),
         ("toggle_taskbar_lock", ContextMenuAction::ToggleTaskbarLock),

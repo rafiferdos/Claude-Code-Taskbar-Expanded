@@ -96,7 +96,7 @@ impl TaskStatus {
         }
     }
 
-    fn label(self) -> &'static str {
+    pub(crate) fn label(self) -> &'static str {
         match self {
             Self::Idle => "Idle",
             Self::Finished => "Finished",
@@ -219,13 +219,13 @@ fn ensure_monitor_running() {
     let Ok(exe) = std::env::current_exe() else {
         return;
     };
-    let _ = spawn_detached(&exe);
+    let _ = spawn_detached(&exe, &[]);
 }
 
 /// Launch the widget with no console and no inherited pipes, outside the
 /// Claude Code process's job when the job allows it, so closing or updating
 /// Claude does not take the widget with it.
-fn spawn_detached(exe: &Path) -> std::io::Result<()> {
+pub(crate) fn spawn_detached(exe: &Path, args: &[&str]) -> std::io::Result<()> {
     use std::os::windows::process::CommandExt;
     use std::process::{Command, Stdio};
     const DETACHED_PROCESS: u32 = 0x0000_0008;
@@ -233,6 +233,7 @@ fn spawn_detached(exe: &Path) -> std::io::Result<()> {
     const CREATE_BREAKAWAY_FROM_JOB: u32 = 0x0100_0000;
     let launch = |flags: u32| {
         Command::new(exe)
+            .args(args)
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
@@ -649,7 +650,7 @@ fn host_window(record: &TaskRecord) -> Option<HWND> {
 /// Bring forward the window hosting a session: its terminal, editor, or the
 /// Claude desktop app. Windows Terminal tabs cannot be selected from outside,
 /// so a shared terminal window comes forward on whichever tab it shows.
-fn focus_session(record: &TaskRecord) -> bool {
+pub(crate) fn focus_session(record: &TaskRecord) -> bool {
     if !process_alive(record.pid, record.pid_created) {
         return false;
     }
@@ -902,7 +903,7 @@ fn limits() -> Limits {
         .map(|cache| cache.limits)
         .unwrap_or(DEFAULT_LIMITS)
 }
-fn snapshot() -> Snapshot {
+pub(crate) fn snapshot() -> Snapshot {
     refresh_if_stale();
     CACHE
         .lock()

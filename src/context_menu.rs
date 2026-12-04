@@ -53,6 +53,8 @@ pub enum ContextMenuItemKind {
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ContextMenuAction {
     OpenDashboard,
+    /// Opens the progress card (the pulse mod's live view) pinned.
+    ShowProgressCard,
     Refresh,
     SetUpdateFrequency {
         #[serde(
@@ -477,6 +479,7 @@ pub fn classic_context_menu() -> ContextMenuDocument {
             providers,
             settings,
             ContextMenuItem::action("toggle-widget", "Show widget", Action::ToggleWidget),
+            ContextMenuItem::action("show-progress-card", "Show progress card", Action::ShowProgressCard),
             ContextMenuItem::action("open-dashboard", "Open Dashboard", Action::OpenDashboard),
             ContextMenuItem::separator("root-separator"),
             ContextMenuItem::action("exit", "Exit", Action::Exit),
@@ -490,6 +493,11 @@ pub fn dashboard_v2_context_menu() -> ContextMenuDocument {
         id: DASHBOARD_V2_CONTEXT_MENU_ID.into(),
         name: "Dashboard v2".into(),
         items: vec![
+            ContextMenuItem::action(
+                "show-progress-card",
+                "Show progress card",
+                ContextMenuAction::ShowProgressCard,
+            ),
             ContextMenuItem::action(
                 "open-dashboard",
                 "Open Dashboard",
@@ -764,6 +772,11 @@ mod tests {
         assert_eq!(
             menu.items,
             vec![
+                ContextMenuItem::action(
+                    "show-progress-card",
+                    "Show progress card",
+                    ContextMenuAction::ShowProgressCard,
+                ),
                 ContextMenuItem::action(
                     "open-dashboard",
                     "Open Dashboard",

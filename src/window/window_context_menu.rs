@@ -256,6 +256,10 @@ pub(super) fn execute_context_menu_action(
     action: ContextMenuAction,
     origin: Option<(usize, String)>,
 ) {
+    if action == ContextMenuAction::ShowProgressCard {
+        crate::pip::show_pinned();
+        return;
+    }
     let static_command = match &action {
         ContextMenuAction::OpenDashboard => Some(IDM_DASHBOARD),
         ContextMenuAction::Refresh => Some(1),
@@ -283,6 +287,7 @@ pub(super) fn execute_context_menu_action(
         ContextMenuAction::CheckForUpdates => Some(IDM_VERSION_ACTION),
         ContextMenuAction::Exit => Some(2),
         ContextMenuAction::ToggleWidget
+        | ContextMenuAction::ShowProgressCard
         | ContextMenuAction::LegacyResetPosition
         | ContextMenuAction::ToggleLayerRender { .. }
         | ContextMenuAction::LayerActions { .. }
