@@ -257,7 +257,16 @@ pub(super) fn execute_context_menu_action(
     origin: Option<(usize, String)>,
 ) {
     if action == ContextMenuAction::ShowProgressCard {
-        crate::pip::show_pinned();
+        // The progress card is now its own app, Pulse for Claude Code.
+        let pulse = std::env::var_os("LOCALAPPDATA")
+            .map(|d| std::path::PathBuf::from(d).join("Programs").join("ClaudePulse").join("claude-pulse.exe"))
+            .filter(|p| p.exists());
+        match pulse {
+            Some(exe) => {
+                let _ = std::process::Command::new(exe).arg("--show").spawn();
+            }
+            None => open_web_url(hwnd, "https://github.com/rafiferdos/claude-code-pulse/releases", "Pulse download page could not be opened"),
+        }
         return;
     }
     let static_command = match &action {

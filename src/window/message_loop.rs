@@ -73,7 +73,6 @@ pub(super) unsafe extern "system" fn wnd_proc(
                     schedule_countdown_timer();
                 }
                 native_interop::TIMER_TASKS => {
-                    crate::pip::tick();
                     if crate::tasks::refresh() {
                         render_layered();
                     }

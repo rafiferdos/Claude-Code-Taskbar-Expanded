@@ -53,7 +53,7 @@ pub enum ContextMenuItemKind {
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ContextMenuAction {
     OpenDashboard,
-    /// Opens the progress card (the pulse mod's live view) pinned.
+    /// Opens Pulse for Claude Code (the progress card, now its own app).
     ShowProgressCard,
     Refresh,
     SetUpdateFrequency {
